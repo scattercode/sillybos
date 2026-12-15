@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-16",
+  "generated": "2026-12-15",
   "buckets": {
     "A": "Already refused by an existing check",
     "B": "Preventable from a header field our readers can see",
@@ -17,7 +17,7 @@
     "other": "some other way; the finding says"
   },
   "counts": {
-    "records": 126,
+    "records": 127,
     "refused_by_default": 47,
     "by_bucket": {
       "A": 39,
@@ -25,12 +25,12 @@
       "B2": 3,
       "C": 19,
       "D": 3,
-      "N": 41,
+      "N": 42,
       "U": 0
     },
     "by_library": {
       "FreeType": 4,
-      "OpenJPEG": 6,
+      "OpenJPEG": 7,
       "Pillow": 63,
       "libpng": 15,
       "libtiff": 18,
@@ -39,6 +39,35 @@
     }
   },
   "records": [
+    {
+      "key": "CVE-2026-147812",
+      "aliases": [],
+      "library": "OpenJPEG",
+      "package": "openjpeg2",
+      "ecosystem": "Debian",
+      "title": "OpenJPEG's JPIP server spins forever on a half-closed connection",
+      "summary": "OpenJPEG through 2.5.4 contains an infinite loop in the OpenJPIP server's receive_stream() function in src/lib/openjpip/sock_manager.c, which a remote attacker reaches by half-closing a TCP connection before the expected data arrives.",
+      "published": "2026-12-10",
+      "severity": 7.5,
+      "affected": "OpenJPEG through 2.5.4",
+      "fixed": null,
+      "reached_by": "other",
+      "trigger": "Half-closing the JPIP auxiliary TCP connection before sending the acknowledgement that recv_ack() waits for.",
+      "bucket": "N",
+      "finding": "In the OpenJPIP streaming server's socket handling, reached over the network by a client that half-closes a connection; no file carries the trigger and nothing in the image stack runs a JPIP server. A JPEG 2000 file handed to the check is refused by name in any case.",
+      "refusal": null,
+      "verified_by": [],
+      "protect": {
+        "general": "Upgrade OpenJPEG to a version that has the fix once one is published; until then, do not expose an OpenJPIP server to untrusted clients.",
+        "specific": "Not reached through an image: only a running OpenJPIP server is in the path."
+      },
+      "sources": [
+        "https://osv.dev/vulnerability/DEBIAN-CVE-2026-147812"
+      ],
+      "triaged": "2026-12-15",
+      "checked": "2026-12-15",
+      "notes": "Triaged from issue #43. Severity is the base score of the CVSS 3.1 vector the upstream record gives (AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H). No fixed version named upstream on 2026-12-15."
+    },
     {
       "key": "CVE-2026-128067",
       "aliases": [],
