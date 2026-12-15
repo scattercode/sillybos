@@ -2000,8 +2000,8 @@
         "https://osv.dev/vulnerability/DEBIAN-CVE-2026-76844"
       ],
       "triaged": "2026-11-09",
-      "checked": "2026-11-09",
-      "notes": "Severity is the CVSS 3.1 base score worked out from the vector the upstream record gives (AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:H); the record gives no number. A sibling of CVE-2026-85091 in the same gz write layer; the check there that nothing in the image stack calls it carries over."
+      "checked": "2026-12-15",
+      "notes": "Severity is the CVSS 3.1 base score worked out from the vector the upstream record gives (AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:H); the record gives no number. A sibling of CVE-2026-85091 in the same gz write layer; the check there that nothing in the image stack calls it carries over. Withdrawn upstream: OSV marked DEBIAN-CVE-2026-76844 withdrawn on 2026-11-24, seen on 2026-12-15. The record is kept, with its finding unchanged, so that the triage stays on file; the key stays in seen.json for the same reason."
     },
     {
       "key": "CVE-2026-52492",
