@@ -23,9 +23,9 @@
       "A": 40,
       "B": 21,
       "B2": 3,
-      "C": 21,
+      "C": 22,
       "D": 3,
-      "N": 45,
+      "N": 44,
       "U": 0
     },
     "by_library": {
@@ -96,7 +96,7 @@
       ],
       "triaged": "2026-12-22",
       "checked": "2026-12-22",
-      "notes": "Triaged from issue #53. Severity is the CVSS 3.1 base score the CVE record gives (AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:L); the OSV record carries only a CVSS 4.0 vector, base 4.8. The fix was merged upstream on 2026-12-17 (merge request 2520) and is in no release on 2026-12-22. Filed as C and not, as the earlier signature advisory CVE-2025-43903 was, as N: a file carries the trigger."
+      "notes": "Triaged from issue #53. Severity is the CVSS 3.1 base score the CVE record gives (AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:L); the OSV record carries only a CVSS 4.0 vector, base 4.8. The fix was merged upstream on 2026-12-17 (merge request 2520) and is in no release on 2026-12-22. Filed as C because a file carries the trigger; the earlier signature advisory, CVE-2025-43903, was re-bucketed from N to C the same day to match."
     },
     {
       "key": "CVE-2026-131846",
@@ -4172,20 +4172,20 @@
       "fixed": "25.04.0",
       "reached_by": "api",
       "trigger": "Asking poppler to verify a document signature (pdfsig or the signature API).",
-      "bucket": "N",
-      "finding": "Signature verification is a separate call that rendering and pdfinfo never make; a forged signature does not reach a pipeline that only renders pages.",
+      "bucket": "C",
+      "finding": "Reached only by verifying signatures, which pdfinfo and rendering never do. A file does carry the trigger, a forged signature, but it sits in the object graph and pdfinfo does not report signatures. Where a signed PDF also declares a form, the default policy refuses it as a form; that is incidental, and no refusal is claimed. Out of a pre-decode check's reach.",
       "refusal": null,
       "verified_by": [],
       "protect": {
         "general": "Upgrade to poppler 25.04.0.",
-        "specific": "Not a pre-decode matter. If signatures are verified, use poppler 25.04.0 or later."
+        "specific": "Not a pre-decode matter: the check does not look for signatures. If signatures are verified, use poppler 25.04.0 or later."
       },
       "sources": [
         "https://osv.dev/vulnerability/DEBIAN-CVE-2025-43903"
       ],
-      "triaged": "2026-11-03",
-      "checked": "2026-11-03",
-      "notes": "Proposed from the advisory's text on 2026-11-01, as part of folding the backfill into the record; confirmed by a person on 2026-11-03."
+      "triaged": "2026-12-22",
+      "checked": "2026-12-22",
+      "notes": "Proposed from the advisory's text on 2026-11-01, as part of folding the backfill into the record; confirmed by a person on 2026-11-03. Re-bucketed from N to C on 2026-12-22, to match CVE-2026-131847: a file carries the trigger, so N, which says none does, was the wrong reading."
     },
     {
       "key": "CVE-2025-32365",
