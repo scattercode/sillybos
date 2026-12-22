@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-15",
+  "generated": "2026-12-22",
   "buckets": {
     "A": "Already refused by an existing check",
     "B": "Preventable from a header field our readers can see",
@@ -17,15 +17,15 @@
     "other": "some other way; the finding says"
   },
   "counts": {
-    "records": 127,
-    "refused_by_default": 47,
+    "records": 133,
+    "refused_by_default": 48,
     "by_bucket": {
-      "A": 39,
+      "A": 40,
       "B": 21,
       "B2": 3,
-      "C": 19,
+      "C": 21,
       "D": 3,
-      "N": 42,
+      "N": 45,
       "U": 0
     },
     "by_library": {
@@ -34,7 +34,7 @@
       "Pillow": 63,
       "libpng": 15,
       "libtiff": 18,
-      "poppler": 16,
+      "poppler": 22,
       "zlib": 4
     }
   },
@@ -67,6 +67,192 @@
       "triaged": "2026-12-15",
       "checked": "2026-12-15",
       "notes": "Triaged from issue #43. Severity is the base score of the CVSS 3.1 vector the upstream record gives (AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H). No fixed version named upstream on 2026-12-15."
+    },
+    {
+      "key": "CVE-2026-131847",
+      "aliases": [],
+      "library": "poppler",
+      "package": "poppler",
+      "ecosystem": "Debian",
+      "title": "Verifying a second signature reads a certificate that poppler's NSS backend has freed",
+      "summary": "Poppler through 26.11.0 contains a use-after-free vulnerability in NSSCryptoSignBackend.cc: repeated signature verification reads freed CMS arena memory. A signed PDF embedding the signer certificate can crash applications or pdfsig runs validating multiple signatures, or cause incorrect certificate validation results.",
+      "published": "2026-11-18",
+      "severity": 5.3,
+      "affected": "poppler through 26.11.0, with the NSS signature backend",
+      "fixed": null,
+      "reached_by": "api",
+      "trigger": "Verifying more than one signature in one process (pdfsig, or a viewer that validates signatures) on a signed PDF that embeds the signer's certificate.",
+      "bucket": "C",
+      "finding": "Reached only by verifying signatures, which pdfinfo and rendering never do. A file does carry the trigger, a signature and its certificate, but they sit in the object graph and pdfinfo does not report signatures. Where a signed PDF also declares a form, the default policy refuses it as a form; that is incidental, and no refusal is claimed. Out of a pre-decode check's reach.",
+      "refusal": null,
+      "verified_by": [],
+      "protect": {
+        "general": "Upgrade poppler to a release that has the fix once one is published: it was merged upstream on 2026-12-17, after 26.12.0. Until then, do not rely on poppler's NSS backend to verify signatures on PDFs from outside.",
+        "specific": "Not a pre-decode matter: the check does not look for signatures. If signatures are verified, do it in a process of its own, on a poppler that has the fix."
+      },
+      "sources": [
+        "https://osv.dev/vulnerability/DEBIAN-CVE-2026-131847",
+        "https://gitlab.freedesktop.org/poppler/poppler/-/work_items/1856"
+      ],
+      "triaged": "2026-12-22",
+      "checked": "2026-12-22",
+      "notes": "Triaged from issue #53. Severity is the CVSS 3.1 base score the CVE record gives (AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:L); the OSV record carries only a CVSS 4.0 vector, base 4.8. The fix was merged upstream on 2026-12-17 (merge request 2520) and is in no release on 2026-12-22. Filed as C and not, as the earlier signature advisory CVE-2025-43903 was, as N: a file carries the trigger."
+    },
+    {
+      "key": "CVE-2026-131846",
+      "aliases": [],
+      "library": "poppler",
+      "package": "poppler",
+      "ecosystem": "Debian",
+      "title": "An ICC-based image with a DeviceN alternate overflows a row buffer in Splash's DeviceN8 mode",
+      "summary": "Poppler 0.76.1 through 26.11.0 contains a heap-based buffer overflow in SplashOutputDev::iccTransform() when rendering in splashModeDeviceN8. A PDF with an ICCBased image whose alternate is DeviceN makes getDeviceNLine() overflow the per-row buffer, crashing the renderer and corrupting heap memory.",
+      "published": "2026-11-18",
+      "severity": 5.8,
+      "affected": "poppler 0.76.1 through 26.11.0",
+      "fixed": null,
+      "reached_by": "open",
+      "trigger": "Rendering, in Splash's DeviceN8 mode (pdftoppm -overprint or -jpegcmyk), a PDF with an image whose colour space is ICCBased with a DeviceN alternate.",
+      "bucket": "C",
+      "finding": "Reached by rendering, and only when the output is Splash's DeviceN8 mode, which among poppler's own tools pdftoppm chooses for -overprint and -jpegcmyk; its default RGB output does not go that way. The trigger is an image's colour space, an ICC profile whose alternate is DeviceN, in the object graph: no header or pdfinfo report shows it, and an ICC-based image is ordinary, so there is no name to refuse it by. Out of a pre-decode check's reach.",
+      "refusal": null,
+      "verified_by": [],
+      "protect": {
+        "general": "No poppler release has a fix yet: the upstream merge request was open on 2026-12-22. Until one does, do not render untrusted PDFs with -overprint or -jpegcmyk.",
+        "specific": "Render PDFs in a boxed process with memory and time limits (see Decoding in a box); nothing read before decoding can see this."
+      },
+      "sources": [
+        "https://osv.dev/vulnerability/DEBIAN-CVE-2026-131846",
+        "https://gitlab.freedesktop.org/poppler/poppler/-/work_items/1829"
+      ],
+      "triaged": "2026-12-22",
+      "checked": "2026-12-22",
+      "notes": "Triaged from issue #52. Severity is the CVSS 3.1 base score the CVE record gives (AV:L/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:H); the OSV record carries only a CVSS 4.0 vector, base 5.8. No fixed version upstream on 2026-12-22. The issue's likely-not-reached label was a false positive of the words filter, which matched 'write out of bounds'."
+    },
+    {
+      "key": "CVE-2026-131845",
+      "aliases": [],
+      "library": "poppler",
+      "package": "poppler",
+      "ecosystem": "Debian",
+      "title": "poppler's signing reads back the file it wrote, so a swapped file gets the signature",
+      "summary": "Poppler 21.01.0 through 26.11.0 contains a time-of-check time-of-use race condition in FormWidgetSignature::signDocument(). A local attacker with write access to the output file or directory can overwrite or swap the PDF between writing and hashing, so that the signer's key signs attacker-controlled content.",
+      "published": "2026-11-18",
+      "severity": 4.4,
+      "affected": "poppler 21.01.0 through 26.11.0",
+      "fixed": null,
+      "reached_by": "api",
+      "trigger": "Signing a PDF (pdfsig -add-signature, or the signing API) into a file or folder that another local user can write to, who swaps the file between its writing and its hashing.",
+      "bucket": "N",
+      "finding": "A race on the output of signing, won by a local user who can write where the signed file is being written. No input file carries the trigger, and neither pdfinfo nor rendering signs anything.",
+      "refusal": null,
+      "verified_by": [],
+      "protect": {
+        "general": "No poppler release has a fix yet: the upstream merge request was a draft on 2026-12-22. Sign into a folder that only the signing user can write to.",
+        "specific": "Not a pre-decode matter: nothing in a file being checked causes it."
+      },
+      "sources": [
+        "https://osv.dev/vulnerability/DEBIAN-CVE-2026-131845",
+        "https://gitlab.freedesktop.org/poppler/poppler/-/work_items/1854"
+      ],
+      "triaged": "2026-12-22",
+      "checked": "2026-12-22",
+      "notes": "Triaged from issue #51. Severity is the CVSS 3.1 base score the CVE record gives (AV:L/AC:H/PR:L/UI:R/S:U/C:N/I:H/A:N); the OSV record carries only a CVSS 4.0 vector, base 4.1. No fixed version upstream on 2026-12-22."
+    },
+    {
+      "key": "CVE-2026-131844",
+      "aliases": [],
+      "library": "poppler",
+      "package": "poppler",
+      "ecosystem": "Debian",
+      "title": "A forged Content-Length makes poppler's remote loader allocate without limit",
+      "summary": "Poppler through 26.11.0 contains an uncontrolled memory allocation vulnerability in the libcurl-based remote file loader, which trusts an unvalidated HEAD Content-Length in CurlCachedFileLoader::init(). A malicious HTTP server can return an enormous Content-Length so that CachedFile resizes its chunk cache to match, aborting pdfinfo or a PDFDocFactory-based application with std::bad_alloc.",
+      "published": "2026-11-18",
+      "severity": 6.5,
+      "affected": "poppler through 26.11.0, built with libcurl",
+      "fixed": null,
+      "reached_by": "other",
+      "trigger": "Giving pdfinfo, or a program built on PDFDocFactory, an http or https address whose server answers the HEAD request with an enormous Content-Length.",
+      "bucket": "N",
+      "finding": "The trigger is a web server's answer to an address the program asked poppler to fetch; no file carries it. The advisory names pdfinfo, which the check runs, but only on a path the check has itself opened and read the first bytes of as a local file, so an address never reaches it; and were pdfinfo to abort, a non-zero exit is a refusal.",
+      "refusal": null,
+      "verified_by": [],
+      "protect": {
+        "general": "No poppler release has a fix yet: the upstream merge request was open on 2026-12-22. Do not hand poppler's tools an address: download the file yourself, with a limit on its size, and pass the local file.",
+        "specific": "Not reached through a file. Run the check on the downloaded file; it never passes pdfinfo an address."
+      },
+      "sources": [
+        "https://osv.dev/vulnerability/DEBIAN-CVE-2026-131844",
+        "https://gitlab.freedesktop.org/poppler/poppler/-/work_items/1852"
+      ],
+      "triaged": "2026-12-22",
+      "checked": "2026-12-22",
+      "notes": "Triaged from issue #50. Severity is the CVSS 3.1 base score the CVE record gives (AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H); the OSV record carries only a CVSS 4.0 vector, base 7.1. No fixed version upstream on 2026-12-22. Measured on poppler 26.11.0 on 2026-12-22: check() on an https address raises FileNotFoundError before pdfinfo is started."
+    },
+    {
+      "key": "CVE-2026-131843",
+      "aliases": [],
+      "library": "poppler",
+      "package": "poppler",
+      "ecosystem": "Debian",
+      "title": "pdftohtml writes a link's address into its HTML unescaped",
+      "summary": "Poppler pdftohtml through 26.11.0 contains a cross-site scripting vulnerability in HtmlLink::getLinkStart() in utils/HtmlLinks.cc, which writes PDF link annotation URIs into href attributes without escaping in HTML output modes. A PDF whose /URI entry contains a double quote followed by HTML markup or event handlers runs script in a browser viewing the generated HTML.",
+      "published": "2026-11-18",
+      "severity": 6.1,
+      "affected": "poppler through 26.11.0",
+      "fixed": null,
+      "reached_by": "tool",
+      "trigger": "Running pdftohtml on a PDF with a link annotation whose /URI holds a double quote followed by markup, and opening the HTML it writes in a browser.",
+      "bucket": "N",
+      "finding": "In utils/HtmlLinks.cc, the pdftohtml utility's HTML output, which neither pdfinfo nor the renderer runs; the harm is in a browser that opens the converted page, not in a decoder. A file does carry the link, but the policy has no rule on links, so the check passes such a file and claims nothing.",
+      "refusal": null,
+      "verified_by": [],
+      "protect": {
+        "general": "No poppler release has a fix yet: the upstream issue was open on 2026-12-22. Treat the HTML that pdftohtml writes from an untrusted PDF as untrusted: sanitise it, or serve it from an origin of its own under a content security policy that forbids scripts.",
+        "specific": "Not a pre-decode matter: a command-line tool's output, not the library, carries the flaw, and the check does not look at links. pdfinfo -url lists a PDF's link addresses for a program that wants to read them before converting."
+      },
+      "sources": [
+        "https://osv.dev/vulnerability/DEBIAN-CVE-2026-131843",
+        "https://gitlab.freedesktop.org/poppler/poppler/-/work_items/1851"
+      ],
+      "triaged": "2026-12-22",
+      "checked": "2026-12-22",
+      "notes": "Triaged from issue #49. Severity is the CVSS 3.1 base score the CVE record gives (AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N); the OSV record carries only a CVSS 4.0 vector, base 5.3. No fixed version upstream on 2026-12-22."
+    },
+    {
+      "key": "CVE-2026-131842",
+      "aliases": [],
+      "library": "poppler",
+      "package": "poppler",
+      "ecosystem": "Debian",
+      "title": "pdfdetach's folder check lets an attached file's name write outside the output folder",
+      "summary": "Poppler pdfdetach 24.03.0 through 26.11.0 contains a path traversal vulnerability in utils/pdfdetach.cc: an embedded file name containing '..' sequences or an absolute path bypasses a string-prefix containment check, so -saveall or -savefile extraction creates or overwrites files outside the output directory with the invoking user's privileges.",
+      "published": "2026-11-18",
+      "severity": 4.7,
+      "affected": "poppler 24.03.0 through 26.11.0",
+      "fixed": null,
+      "reached_by": "tool",
+      "trigger": "Running pdfdetach to save attached files under their own names (-saveall, or -save and -savefile without -o) on a PDF whose attached file is named with '..' sequences or an absolute path.",
+      "bucket": "A",
+      "finding": "The carrier is a PDF with an attached file, and the default policy refuses any PDF that carries one, before a tool is asked to take the files out. The check counts attached files with pdfdetach -list, which walks the same list the save walks (the catalogue's embedded files and each page's file-attachment annotations), so a PDF the check passes has nothing for the save to write. The listing only prints the names: the flawed folder check is in the save branches, which the check never runs.",
+      "refusal": {
+        "check": "pdf_features",
+        "default": true,
+        "setting": "pdf_features"
+      },
+      "verified_by": [
+        "tests/test_check.py::TestPdf::test_a_pdf_with_a_feature_a_scan_never_has"
+      ],
+      "protect": {
+        "general": "No poppler release has a fix yet: the upstream issue was open on 2026-12-22. Until one does, save an attached file from an untrusted PDF under a name of your own (-save with -o), or save into an empty folder as a user who can write nowhere else.",
+        "specific": "Keep attachments out of pdf_features, as they are by default: a PDF the check passes has no attached files for pdfdetach to save."
+      },
+      "sources": [
+        "https://osv.dev/vulnerability/DEBIAN-CVE-2026-131842",
+        "https://gitlab.freedesktop.org/poppler/poppler/-/work_items/1826"
+      ],
+      "triaged": "2026-12-22",
+      "checked": "2026-12-22",
+      "notes": "Triaged from issue #48. Severity is the CVSS 3.1 base score the CVE record gives (AV:L/AC:H/PR:N/UI:R/S:U/C:N/I:H/A:N); the OSV record carries only a CVSS 4.0 vector, base 5.7. No fixed version upstream on 2026-12-22. Measured on poppler 26.11.0 on 2026-12-22: PDFs whose attached file was named with '..', with a sibling folder's prefix and with an absolute path, and one attached only through a page's annotation, were each refused by the default policy as a PDF with attached files."
     },
     {
       "key": "CVE-2026-128067",
